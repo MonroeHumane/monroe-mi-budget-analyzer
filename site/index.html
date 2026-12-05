@@ -6,7 +6,7 @@
 <title>Monroe, MI — City Budget Analyzer</title>
 <style>
   :root{--ink:#24313a;--muted:#5c6b76;--line:#d8dee2;--bg:#faf8f4;--card:#ffffff;
-        --rev:#2e7d5b;--exp:#b4552d;--accent:#20506e;--warn:#8a6d1a;--chip:#eef3f6}
+        --rev:#2e7d5b;--exp:#b4552d;--accent:#20506e;--warn:#8a6d1a;--chip:#eef3f6;--gold:#b8860b}
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
   header{background:var(--accent);color:#fff;padding:26px 18px 20px}
@@ -41,6 +41,30 @@
   .chip.pub{background:#e6f2ea;color:var(--rev)}
   footer{color:var(--muted);font-size:13.5px;line-height:1.55;border-top:1px solid var(--line);margin-top:36px;padding-top:14px}
   a{color:var(--accent)}
+  /* map */
+  .mapbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:14px 0}
+  svg text{font-family:Georgia,serif}
+  .node{cursor:pointer}
+  .node circle{stroke:#fff;stroke-width:2}
+  .node:hover circle{stroke:var(--gold);stroke-width:3}
+  .node.sel circle{stroke:var(--gold);stroke-width:4}
+  .detail{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:14px 16px;margin:10px 0}
+  .detail .amt{font-size:22px}
+  /* quests */
+  .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin:14px 0}
+  .quest{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .quest.done{opacity:.75;border-color:var(--rev)}
+  .quest .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pts{font-weight:bold;color:var(--gold);white-space:nowrap}
+  .quest h4{margin:6px 0 4px;font-weight:normal;font-size:16.5px}
+  .quest p{margin:4px 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+  .quest button{font:inherit;font-size:13.5px;margin-top:8px;padding:5px 11px;border:1px solid var(--line);
+    background:var(--chip);border-radius:14px;cursor:pointer}
+  .brief{display:none;margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;font-size:13.5px;line-height:1.5}
+  .brief.open{display:block}
+  .brief pre{white-space:pre-wrap;background:#fbf9f4;border:1px solid var(--line);border-radius:6px;padding:9px;font-size:12.5px}
+  .levels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .levels span{background:var(--chip);border-radius:14px;padding:5px 12px;font-size:13.5px}
   @media(max-width:640px){.bar-row{grid-template-columns:130px 1fr 92px}.bar-row .nm{font-size:13.5px}}
 </style>
 </head>
@@ -51,27 +75,42 @@
     <p>A plain-language look at the City of Monroe, Michigan's income and spending,
     built only from public records — the audited financial report, the adopted budget,
     and federal audit filings. Every figure names its source. What the public record
-    doesn't show is listed too, under <em>What's Missing</em>.</p>
+    doesn't show is listed too, as quests under <em>Close the Gap</em>.</p>
   </div>
 </header>
 <div class="wrap">
   <nav id="tabs">
-    <button data-t="map" class="on">Money Map</button>
+    <button data-t="flowmap" class="on">The Map</button>
+    <button data-t="map">Money Map</button>
     <button data-t="trend">Trends</button>
     <button data-t="budget">Budget vs. Actual</button>
     <button data-t="debt">Debt &amp; Retirement</button>
     <button data-t="federal">Federal Money</button>
     <button data-t="paid">Who Gets Paid</button>
-    <button data-t="missing">What's Missing</button>
+    <button data-t="missing">Close the Gap</button>
     <button data-t="sources">Sources</button>
   </nav>
 
-  <section id="map" class="on">
+  <section id="flowmap" class="on">
+    <h2>The money map — click any point</h2>
+    <p class="note">Follow a dollar from where it comes in (left), through the fund
+    that holds it (middle), to who receives it (right). Click a point for the amount,
+    the source, and the quest that would complete that part of the picture.</p>
+    <div class="mapbox"><svg id="flowSvg" viewBox="0 0 960 600" width="100%" role="img" aria-label="Money flow map"></svg></div>
+    <div class="detail" id="mapDetail">
+      <div class="amt">Pick a point on the map</div>
+      <p class="note" style="margin:4px 0 0">Green points are money in, blue are the
+      city's funds, orange are money out. A gold ring means part of that flow is
+      still unexplained — there is a quest for it.</p>
+    </div>
+  </section>
+
+  <section id="map">
     <div class="cards">
       <div class="card"><div class="l">Governmental revenue, FY2025</div><div class="n">$37,033,709</div>
         <div class="l">Audited. ACFR, year ended June 30, 2025.</div></div>
       <div class="card"><div class="l">Governmental spending, FY2025</div><div class="n">$37,129,702</div>
-        <div class="l">By function, below. Detail by vendor or paycheck is not published — see What's Missing.</div></div>
+        <div class="l">By function, below. Detail by vendor or paycheck is not published — see Close the Gap.</div></div>
       <div class="card"><div class="l">Water + sewer charges</div><div class="n">$22,911,127</div>
         <div class="l">Water sales $11,468,115 and sewage charges $11,443,012, enterprise funds.</div></div>
       <div class="card"><div class="l">Governmental fund balance, June 30, 2025</div><div class="n">$21,332,624</div>
@@ -172,7 +211,7 @@
     </table>
     <p class="note">Individual vendor payments also appear scattered through
     council agendas — each meeting approves a payment list ("allow bills and
-    draw warrants"). There is no consolidated register; see What's Missing.</p>
+    draw warrants"). There is no consolidated register; see Close the Gap.</p>
     <h3>Top individual earners — calendar 2024</h3>
     <p class="note">From the GovSalaries mirror of city payroll records (the city
     publishes no payroll register itself, so treat this as unofficial). 316
@@ -200,19 +239,25 @@
   </section>
 
   <section id="missing">
-    <h2>What's missing from the public picture</h2>
-    <p class="note">The totals above add up — where they can be tested, they tie out
-    exactly. What's missing is detail: the published record stops at totals, and the
-    records that would carry it further are public records that aren't published.
-    Each row names the one record that would resolve it. This register was checked
-    against the city site, the document portal, state and federal sources on
-    December 5, 2026. A gap is not an accusation; it's a map of where the paper
-    trail goes behind a request.</p>
-    <div id="gapTable"></div>
-    <p class="note">Requests go to the FOIA Coordinator: Michelle LaVoy,
+    <h2>Close the Gap — the quest board</h2>
+    <p class="note">The totals on this site add up — where they can be tested, they tie
+    out exactly. What's missing is detail, and every missing piece below is a quest.
+    A quest closes only when the record it names makes a published total decompose
+    exactly. Points follow the money: the bigger and more opaque the flow, the more
+    a quest is worth. Two ways to close one — find the record already public
+    somewhere (it happens: two quests below are already closed that way), or file a
+    FOIA request in your own name and share what comes back. A gap is not an
+    accusation; it's a map of where the paper trail goes behind a request.</p>
+    <div class="levels">
+      <span>Levels: Reader (explore the map)</span><span>Researcher (1 quest closed)</span>
+      <span>Register Keeper (5 quests)</span><span>Verified wins only — no points for estimates</span>
+    </div>
+    <div class="qgrid" id="questGrid"></div>
+    <p class="note">FOIA requests go to the FOIA Coordinator: Michelle LaVoy,
     Clerk-Treasurer, (734) 384-9140, michelle.lavoy@monroemi.gov. Michigan FOIA
     gives the city 5 business days to respond (plus a possible 10-day extension)
-    and allows statutory fees.</p>
+    and allows statutory fees. Each quest brief includes ready-to-send request
+    text — the site drafts, a person sends.</p>
   </section>
 
   <section id="sources">
@@ -232,6 +277,10 @@
         <td>Public records incl. Finance job descriptions confirming which internal reports are produced.</td></tr>
       <tr><td><a href="https://www.usaspending.gov/">USAspending.gov</a></td>
         <td>Federal awards by UEI EL5NR7P8CZ33 (obligations, not spending).</td></tr>
+      <tr><td>Council agendas &amp; BidNet</td>
+        <td>Contract awards and per-meeting vendor payment lists ("allow bills and draw warrants").</td></tr>
+      <tr><td><a href="https://govsalaries.com/salaries/MI/city-of-monroe">GovSalaries (unofficial mirror)</a></td>
+        <td>Calendar-2024 employee gross pay by name. Provenance unverified — labeled unofficial wherever used.</td></tr>
       <tr><td>Michigan Treasury F-65</td>
         <td>The state's machine-readable filing dataset. Note: the data.michigan.gov
         Socrata API was found migrated to ArcGIS Hub and not queryable at the old
@@ -240,9 +289,9 @@
     <h3>Method</h3>
     <p class="note">A published total counts as explained only when named pieces sum
     exactly to it. Where the pieces stop — a function with no object detail, a total
-    with no payees, a grant with no project file — the register under What's Missing
-    names the record that would finish the decomposition. Nothing here is estimated,
-    and missing data is shown as missing.</p>
+    with no payees, a grant with no project file — the quest board names the record
+    that would finish the decomposition. Nothing here is estimated, and missing
+    data is shown as missing.</p>
   </section>
 
   <footer>
@@ -279,29 +328,51 @@ const D = {
    ["CDBG Entitlement Grants",254199,""],["Highway Planning and Construction",155636,""],
    ["Habitat Conservation",150371,""],["Great Lakes Restoration Initiative",81335,""],
    ["Juvenile Mentoring Program",48837,""],["Airport Improvement Program",32000,""],
-   ["Port Security Grant Program",25811,""],["Bulletproof Vest Partnership",4442,""]],
- gaps:[
-  ["C01","Interfund transfers, $2,623,867","Decomposes exactly by fund pair in ACFR Note 6, with purposes.","pub","Verified — no gap"],
-  ["R01","Spending detail by account (wages, supplies, contracts)","All $37.1M is published by function only; no object level anywhere.","open","Open","General-ledger expenditure report by account code, FY2025"],
-  ["R02","Payroll by employee","Positions and FTE (184.92) are published; no individual salaries from the city. An unofficial mirror lists calendar-2024 salaries.","part","Partially public","Payroll register, FY2025"],
-  ["R03","Vendor payments (check register)","No consolidated register exists — but council agendas carry per-meeting payment lists ('allow bills and draw warrants') that itemize individual vendor payments, scattered across ~24 meetings a year.","part","Partially public","Consolidated AP check register / warrant list, FY2025 (or harvest the agenda payment lists)"],
-  ["R04","Water & sewer cost breakdown","'Direct cost of providing service' — $11,441,503 with no components.","open","Open","Water/Wastewater expenditure detail by account code"],
-  ["R05","Capital project ledger","The capital plan is adopted publicly; project-level budget vs. actual is not. One commitment is itemized in the ACFR notes.","part","Partially public","Capital project status report by project, FY2025"],
-  ["R06","Taxes collected for other governments","$29,375,374 collected and distributed; recipients not itemized.","open","Open","Treasurer tax distribution reports, FY2025"],
-  ["R07","Pension fund managers & fees, FY2025","2023 fee detail and manager names are public (PA 314 report); FY2025 is a single $789,011 line.","part","Partially public","Investment manager / custodial statements, FY2025"],
-  ["R08","Bank reconciliations & investment list","$11,672,261 of deposits uninsured/uncollateralized at year-end; holdings not listed. Quarterly investment reports are produced (job descriptions) but not posted.","open","Open","Bank recs at 6/30/2025; portfolio listing; quarterly investment reports"],
-  ["R09","Federal awards detail (SEFA)","Found at the Federal Audit Clearinghouse — $2,249,167 by program, sums exactly. Never posted on the city site.","pub","Public via FAC","—"],
-  ["R10","West Elm grade separation project file","$24.0M obligated; $305,689 spent in FY2025 (per FAC). The grant agreement and project reports are not public.","part","Partially public","Grant agreement + project financial status reports"],
-  ["R11","Internal service funds","Individual fund statements are in the ACFR supplementary section. The rate basis for $5,509,558 of charges to other funds is not.","part","Mostly public","Charge/rate basis documentation, FY2025"],
-  ["R12","State-shared revenue vs. grants","Split at statistical-table level ($11,916,316 / $1,652,153); account-level revenue detail is not public.","part","Partially public","Revenue detail by account code, FY2025"],
-  ["R13","ARPA project detail","Total confirmed federally ($619,644, major program). Which projects the money went to is not published by the city.","part","Partially public","SLFRF project & expenditure reports; council ARPA allocation list"],
-  ["R14","Advances to Port / Brownfield / Telegraph authorities","$633,756 in advances; amounts and purposes in ACFR Note 6, agreements and repayment schedules not public.","open","Open","The three advance agreements + FY2025 payment history"],
-  ["R15","Budget amendment detail","Narrative in the ACFR explains the big moves without amounts; no consolidated amendment set is published.","open","Open","FY2025 budget amendment resolutions (full set)"],
-  ["R16","'Other revenue' — $632,400","Published with zero components.","open","Open","Revenue detail by account code, FY2025"],
-  ["R17","Monthly / quarterly financial reports","Only annual figures are published; the 12 months are publicly invisible as a time series.","open","Open","Monthly financial reports to council, Jul 2024 – Jun 2025"],
-  ["R18","Component unit full financials","Port of Monroe FY2025 report is public via a mirror. Monroe Housing Commission full statements were not located.","part","Partially public","FY2025 audited statements, each component unit"]
- ]
+   ["Port Security Grant Program",25811,""],["Bulletproof Vest Partnership",4442,""]]
 };
+/* quests: [id, title, points, chipClass, statusLabel, description, resolvingRecord, closedBy] */
+const QUESTS=[
+ ["R01","Spending detail by account",500,"open","Open","All $37.1M of governmental spending is published by function only — wages, supplies, and contracts are never separated. The single biggest hole in the picture.","General-ledger expenditure report by account code (fund–function–object), FY2025",""],
+ ["R03","Vendor payments register",400,"part","Partially public","Council agendas carry per-meeting payment lists that itemize individual vendor payments, scattered across ~24 meetings a year. No consolidated register exists.","Consolidated AP check register, FY2025 — or harvest every agenda payment list into one",""],
+ ["R04","Water & sewer cost breakdown",350,"open","Open","'Direct cost of providing service' — $11,441,503 with no components at all.","Water/Wastewater expenditure detail by account code, FY2025",""],
+ ["R02","Payroll by employee",350,"part","Partially public","An unofficial mirror lists calendar-2024 gross pay by name (316 employees, top $165,992). The city publishes positions and FTE, never pay — and no source splits base pay from overtime.","Payroll register, FY2025, with base/overtime/fringe split",""],
+ ["R08","Bank reconciliations & investments",250,"open","Open","$11,672,261 of deposits were uninsured and uncollateralized at year-end, in the city's own words. Quarterly investment reports are produced (per Finance job descriptions) but never posted.","Bank reconciliations at 6/30/2025; portfolio listing; FY2025 quarterly investment reports",""],
+ ["R05","Capital project ledger",250,"part","Partially public","The capital plan is adopted publicly and one commitment is itemized in the ACFR. Project-by-project budget vs. actual is not published.","Capital project status report by project, FY2025",""],
+ ["R17","Monthly financial reports",200,"open","Open","Only annual figures are published. The 12 months of FY2025 are invisible as a time series, though monthly reports are a standard Finance product.","Monthly financial reports to council, Jul 2024 – Jun 2025",""],
+ ["R06","Taxes collected for others",200,"open","Open","$29,375,374 was collected and distributed to other taxing units; the recipients are not itemized.","Treasurer tax distribution reports, FY2025",""],
+ ["R07","Pension managers & fees, FY2025",150,"part","Partially public","The 2023 retirement report names every manager and fee to the cent. FY2025 collapses it to one $789,011 line.","Investment manager / custodial statements or FY2025 PA 314 summary, retirement system",""],
+ ["R10","West Elm grade separation file",150,"part","Partially public","$24.0M obligated federally; $305,689 spent in FY2025. The grant agreement and project reports are not public.","Grant agreement + project financial status reports",""],
+ ["R13","ARPA project detail",150,"part","Partially public","The $619,644 total is confirmed federally and was the audit's major program. Which projects it funded is not published by the city.","SLFRF project & expenditure reports; council ARPA allocation list",""],
+ ["R14","Advances to authorities",150,"open","Open","$633,756 advanced to the Port, Brownfield, and Telegraph authorities. Amounts sit in ACFR Note 6; the agreements and repayment schedules don't.","The three advance agreements + FY2025 payment history",""],
+ ["R15","Budget amendment detail",150,"open","Open","The ACFR narrates the big budget moves without amounts. No consolidated amendment set is published.","FY2025 budget amendment resolutions (full set)",""],
+ ["R16","'Other revenue' — $632,400",100,"open","Open","A named revenue line with zero published components.","Revenue detail by account code, FY2025",""],
+ ["R12","State-shared vs. grants detail",100,"part","Partially public","The split exists at statistical-table level ($11,916,316 / $1,652,153). Account-level revenue detail is not public.","Revenue detail by account code, FY2025",""],
+ ["R18","Component unit financials",100,"part","Partially public","The Port of Monroe's FY2025 report is public via a mirror. The Housing Commission's full statements were not located.","FY2025 audited statements, Monroe Housing Commission",""],
+ ["R11","Internal service fund rates",75,"part","Mostly public","Individual fund statements are in the ACFR. The rate basis for $5,509,558 of charges between funds is not.","Charge/rate basis documentation, FY2025",""],
+ ["R09","Federal awards detail (SEFA)",300,"pub","Closed — found public","Hunted down at the Federal Audit Clearinghouse: $2,249,167 by program, summing exactly to the audited total. Never posted on the city site.","—","Closed Dec 5, 2026 by research, no FOIA needed"],
+ ["C01","Interfund transfers tie-out",100,"pub","Verified — no gap","All $2,623,867 of transfers decomposes exactly by fund pair in ACFR Note 6, with purposes.","—","Verified in the ACFR itself"]
+];
+/* map nodes: [id, x, y, r, color, label lines, amount, detail, questId|null] */
+const NODES=[
+ ["tax",110,90,"var(--rev)",["Property taxes"],"$19,570,078","The city's largest revenue source, governmental funds FY2025 (fund-statement basis). Levied on property including the DTE Monroe plant, the city's largest taxpayer.","R06"],
+ ["state",110,200,"var(--rev)",["State-shared revenue"],"$11,916,316","Revenue sharing and state grants, per the ACFR statistical table split of the combined $13,568,469 fund-statement line.","R12"],
+ ["fed",110,300,"var(--rev)",["Federal grants"],"$1,652,153","Governmental-fund federal grants. Actual federal expenditures audited at $2,249,167 — see the Federal Money tab.","R09"],
+ ["waterin",110,420,"var(--rev)",["Water & sewer charges"],"$22,911,127","Water sales $11,468,115 + sewage charges $11,443,012. Ratepayer money, held in the enterprise funds.","R04"],
+ ["pensionin",110,530,"var(--rev)",["Pension contributions"],"$2,526,273","Employer $2,057,656 + member $468,617 paid into the retirement system in FY2025.","R07"],
+ ["gf",480,140,"var(--accent)",["General Fund"],"spent $22,092,546","The main operating fund: police, fire, public services, city hall. Finished FY2025 $508,650 under its amended budget.","R01"],
+ ["cap",480,260,"var(--accent)",["Capital Projects"],"outlay $11,955,865","Governmental capital outlay across all governmental funds — construction and equipment.","R05"],
+ ["ent",480,380,"var(--accent)",["Water & Wastewater Funds"],"revenue $24,763,892","Self-supporting utility funds. Their biggest cost line has no published breakdown.","R04"],
+ ["trust",480,510,"var(--accent)",["Pension & OPEB Trusts"],"$214,847,639 held","$144,824,866 pension + $70,022,773 retiree health care, held in trust at June 30, 2025.","R07"],
+ ["safety",850,90,"var(--exp)",["Public safety"],"$11,175,707","Police and fire — the largest operating function, and mostly people. Who is paid what lives in the payroll register.","R02"],
+ ["auch",850,185,"var(--exp)",["Auch Company"],"$7,951,000 GMP","Construction manager for the Opportunity Center & Navarre Library. $2,754,541 spent by June 30, 2025.","R05"],
+ ["salen",850,262,"var(--exp)",["Salenbien Excavating"],"$2,494,944","2025 Water Main Replacement contract — the water fund's biggest identified vendor.","R03"],
+ ["retirees",850,360,"var(--exp)",["Retirees"],"$15,812,647","Pension and OPEB benefit payments in FY2025, paid in aggregate from the trusts.","R07"],
+ ["bond",850,450,"var(--exp)",["Bondholders"],"$83,331,940 owed","City bonds outstanding at June 30, 2025. Biggest single issue: the 2016 OPEB bonds, $17,125,630.",""],
+ ["vendors",850,540,"var(--exp)",["All other vendors"],"$8,127,434","Cash the enterprise funds alone paid to suppliers in FY2025. Individual payees surface only in council agenda payment lists.","R03"]
+];
+const LINKS=[["tax","gf"],["tax","cap"],["state","gf"],["state","cap"],["fed","cap"],["fed","gf"],
+ ["waterin","ent"],["pensionin","trust"],["gf","safety"],["gf","vendors"],["cap","auch"],["cap","vendors"],
+ ["ent","salen"],["ent","vendors"],["trust","retirees"],["gf","bond"],["ent","bond"],["cap","bond"]];
 const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
 function bars(id,rows,color){
   const max=Math.max(...rows.map(r=>r[1]));
@@ -323,9 +394,56 @@ document.getElementById("fedTable").innerHTML=
  `<table><tr><th>Program</th><th class="num">Spent FY2025</th><th>Note</th></tr>`+
  D.fed.map(r=>`<tr><td>${r[0]}</td><td class="num">${fmt(r[1])}</td><td>${r[2]}</td></tr>`).join("")+
  `<tr><th>Total</th><th class="num">$2,249,167</th><th></th></tr></table>`;
-document.getElementById("gapTable").innerHTML=
- `<table><tr><th>ID</th><th>What's missing</th><th>Status</th><th>Record that resolves it</th></tr>`+
- D.gaps.map(g=>`<tr><td>${g[0]}</td><td><strong>${g[1]}</strong><br>${g[2]}</td><td><span class="chip ${g[3]}">${g[4]}</span></td><td>${g[5]||""}</td></tr>`).join("")+"</table>";
+/* quest board */
+const foiaText=q=>`Dear FOIA Coordinator,
+
+Under the Michigan Freedom of Information Act (MCL 15.231 et seq.), I request a copy of the following public record for the City of Monroe:
+
+${q[6]}
+
+Electronic copies are preferred. Please let me know if the search, examination, and copying fees will exceed $20 before proceeding.
+
+Thank you.`;
+document.getElementById("questGrid").innerHTML=QUESTS.map((q,i)=>{
+ const done=q[3]==="pub";
+ return `<div class="quest${done?" done":""}">
+  <div class="top"><span class="chip ${q[3]}">${q[4]}</span><span class="pts">${q[2]} pts</span></div>
+  <h4>${q[0]} — ${q[1]}</h4><p>${q[5]}</p>
+  ${done?`<p><strong>${q[7]}</strong></p>`:
+  `<button onclick="document.getElementById('b${i}').classList.toggle('open')">Quest brief</button>
+   <div class="brief" id="b${i}"><strong>Record that closes this quest:</strong> ${q[6]}
+   <br><strong>How to close it:</strong> find this record in a public source and link the
+   exact document, or file the request below in your own name and share the response.
+   It counts when the record makes the published total decompose exactly.
+   <pre>${foiaText(q)}</pre></div>`}
+ </div>`;}).join("");
+/* flow map */
+(function(){
+ const svg=document.getElementById("flowSvg"), NS="http://www.w3.org/2000/svg";
+ const pos={}; NODES.forEach(n=>pos[n[0]]={x:n[1],y:n[2]});
+ const mk=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e;};
+ [["Money in",110],["The city's funds",480],["Money out",850]].forEach(h=>{
+   const t=mk("text",{x:h[1],y:26,"text-anchor":"middle","font-size":15,fill:"var(--muted)"});t.textContent=h[0];svg.appendChild(t);});
+ LINKS.forEach(l=>{const a=pos[l[0]],b=pos[l[1]];
+   svg.appendChild(mk("line",{x1:a.x+16,y1:a.y,x2:b.x-16,y2:b.y,stroke:"#d8dee2","stroke-width":1.5}));});
+ NODES.forEach(n=>{
+   const g=mk("g",{class:"node","data-id":n[0]});
+   const c=mk("circle",{cx:n[1],cy:n[2],r:15,fill:n[3]});
+   if(n[7]){const ring=mk("circle",{cx:n[1],cy:n[2],r:20,fill:"none",stroke:"var(--gold)","stroke-width":1.5,"stroke-dasharray":"3 3"});g.appendChild(ring);}
+   g.appendChild(c);
+   const t=mk("text",{x:n[1],y:n[2]+34,"text-anchor":"middle","font-size":14,fill:"var(--ink)"});t.textContent=n[4][0];g.appendChild(t);
+   const t2=mk("text",{x:n[1],y:n[2]+50,"text-anchor":"middle","font-size":12.5,fill:"var(--muted)"});t2.textContent=n[5];g.appendChild(t2);
+   g.addEventListener("click",()=>{
+     document.querySelectorAll(".node").forEach(x=>x.classList.remove("sel"));g.classList.add("sel");
+     const q=QUESTS.find(x=>x[0]===n[7]);
+     document.getElementById("mapDetail").innerHTML=
+      `<div class="amt">${n[4][0]} — ${n[5]}</div>
+       <p class="note" style="margin:6px 0 0">${n[6]}</p>`+
+      (q?`<p class="note" style="margin:6px 0 0"><strong>Quest ${q[0]} (${q[2]} pts, ${q[4]}):</strong> ${q[1]} — the record that completes this flow is: ${q[6]}</p>`:"");
+   });
+   svg.appendChild(g);
+ });
+})();
 document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
