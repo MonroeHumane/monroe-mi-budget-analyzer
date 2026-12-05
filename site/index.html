@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monroe, MI — City Budget Analyzer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{--ink:#24313a;--muted:#5c6b76;--line:#d8dee2;--bg:#faf8f4;--card:#ffffff;
         --rev:#2e7d5b;--exp:#b4552d;--accent:#20506e;--warn:#8a6d1a;--chip:#eef3f6;--gold:#b8860b}
@@ -65,6 +66,11 @@
   .brief pre{white-space:pre-wrap;background:#fbf9f4;border:1px solid var(--line);border-radius:6px;padding:9px;font-size:12.5px}
   .levels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   .levels span{background:var(--chip);border-radius:14px;padding:5px 12px;font-size:13.5px}
+  #geoMap{height:480px;border-radius:10px;border:1px solid var(--line)}
+  .ptlist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .ptlist button{font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);
+    background:var(--card);border-radius:14px;cursor:pointer}
+  .ptlist button:hover{border-color:var(--gold)}
   @media(max-width:640px){.bar-row{grid-template-columns:130px 1fr 92px}.bar-row .nm{font-size:13.5px}}
 </style>
 </head>
@@ -80,7 +86,8 @@
 </header>
 <div class="wrap">
   <nav id="tabs">
-    <button data-t="flowmap" class="on">The Map</button>
+    <button data-t="geomap" class="on">The Map</button>
+    <button data-t="flowmap">Money Flow</button>
     <button data-t="map">Money Map</button>
     <button data-t="trend">Trends</button>
     <button data-t="budget">Budget vs. Actual</button>
@@ -91,8 +98,23 @@
     <button data-t="sources">Sources</button>
   </nav>
 
-  <section id="flowmap" class="on">
-    <h2>The money map — click any point</h2>
+  <section id="geomap" class="on">
+    <h2>Monroe, on the map — click a point</h2>
+    <p class="note">The places where the city's money lands: buildings it is
+    renovating, plants it runs, bridges it borrowed for, and the taxpayer that
+    anchors its revenue. Points with a gold ring have a quest attached on the
+    Close the Gap board. Map data © OpenStreetMap contributors.</p>
+    <div id="geoMap"></div>
+    <div class="ptlist" id="geoList"></div>
+    <div class="detail" id="geoDetail">
+      <div class="amt">Pick a point on the map</div>
+      <p class="note" style="margin:4px 0 0">Each point shows the money tied to
+      that spot, its source, and the quest that would complete the picture there.</p>
+    </div>
+  </section>
+
+  <section id="flowmap">
+    <h2>The money flow — click any point</h2>
     <p class="note">Follow a dollar from where it comes in (left), through the fund
     that holds it (middle), to who receives it (right). Click a point for the amount,
     the source, and the quest that would complete that part of the picture.</p>
@@ -301,6 +323,7 @@
   </footer>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const D = {
  rev:[["Property taxes",19570078],["State-shared revenue",11916316],["Federal grants",1652153],
@@ -448,7 +471,43 @@ document.getElementById("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
+  if(b.dataset.t==="geomap"&&window._geoMap) setTimeout(()=>window._geoMap.invalidateSize(),60);
 });
+/* geographic map: [name, lat, lng, color, amount, detail, questId] */
+const GEO=[
+ ["City Hall",41.91432,-83.3964,"var(--accent)","General Fund spent $22,092,546","120 East First Street — where the budget is written and the FOIA coordinator sits. The General Fund finished FY2025 $508,650 under its amended budget.","R01"],
+ ["Opportunity Center & Navarre Library",41.90853,-83.38536,"var(--exp)","$7,951,000 construction contract","1135 East Second Street. George W. Auch Company's guaranteed maximum price; $2,754,541 was spent by June 30, 2025 and $5,196,040 remained. Funded largely by a $7.8M state grant.","R05"],
+ ["Battlefield Visitor Center",41.91577,-83.37844,"var(--exp)","2025 bond project","333 North Dixie Highway. The 2025 Capital Improvement Bond ($17.77M at 4.11%) paid for the visitor center parking lot alongside the water main work.","R05"],
+ ["West Elm Ave grade separation",41.92136,-83.40582,"var(--exp)","$24.0M federal award","The Railroad Crossing Elimination grant for the West Elm Avenue crossing: $24.0M obligated, $305,689 spent in FY2025. The biggest single federal award in the city's books.","R10"],
+ ["Roessler Street Bridge",41.91881,-83.40939,"var(--exp)","$710,000 still owed","The 2015 Capital Improvement Bonds ($1,725,000) were issued for this bridge; $710,000 of principal remained at June 30, 2025.",""],
+ ["Custer Airport",41.92792,-83.43934,"var(--rev)","$32,000 federal, FY2025","The city-owned airport received $32,000 of Airport Improvement Program spending in FY2025 (Federal Audit Clearinghouse).","R09"],
+ ["Port of Monroe",41.89898,-83.36305,"var(--exp)","$400,000 a year from the General Fund","2929 East Front Street. The General Fund sends the Port $400,000 a year for operations, and the city carries a $270,000 advance receivable from it. Federal port grants spent in FY2025: $597,014.","R14"],
+ ["Wastewater Treatment Plant",41.90145,-83.3689,"var(--accent)","$9.48M SRF loan approved","2205 East Front Street. The State Revolving Fund loan for plant improvements, via Monroe County at 2.50% — only $683,898 drawn by June 30, 2025.","R04"],
+ ["DTE Monroe Power Plant",41.8927,-83.35291,"var(--rev)","The city's largest taxpayer","3500 East Front Street. Property taxes are the city's biggest revenue ($19,570,078), and DTE's plant anchors the base. A tax appeal settlement reduced its taxable value, and DTE has announced plans to shut down part of the plant by 2028–29.","R06"]
+];
+function geoShow(p){
+  const q=QUESTS.find(x=>x[0]===p[6]);
+  document.getElementById("geoDetail").innerHTML=
+   `<div class="amt">${p[0]} — ${p[4]}</div>
+    <p class="note" style="margin:6px 0 0">${p[5]}</p>`+
+   (q?`<p class="note" style="margin:6px 0 0"><strong>Quest ${q[0]} (${q[2]} pts, ${q[4]}):</strong> ${q[1]} — the record that completes this spot: ${q[6]}</p>`:"");
+}
+document.getElementById("geoList").innerHTML=GEO.map((p,i)=>
+ `<button onclick="geoPick(${i})">${p[0]}</button>`).join("");
+window.geoPick=function(i){ geoShow(GEO[i]); if(window._geoMap){window._geoMap.setView([GEO[i][1],GEO[i][2]],14);} };
+(function(){
+  if(typeof L==="undefined") return;
+  const m=L.map("geoMap").setView([41.912,-83.385],13); window._geoMap=m;
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(m);
+  GEO.forEach((p,i)=>{
+    const cm=L.circleMarker([p[1],p[2]],{radius:10,color:p[6]?"#b8860b":"#ffffff",
+      weight:p[6]?3:2,fillColor:p[3]==="var(--rev)"?"#2e7d5b":p[3]==="var(--accent)"?"#20506e":"#b4552d",
+      fillOpacity:.9}).addTo(m);
+    cm.bindPopup(`<strong>${p[0]}</strong><br>${p[4]}`);
+    cm.on("click",()=>geoShow(p));
+  });
+})();
 </script>
 </body>
 </html>
