@@ -257,6 +257,25 @@
     year in cannabis tax revenue — the Township's figure. A new 24% wholesale
     marijuana tax began January 1, 2026; by law it is directed to roads, not to
     the per-store municipal formula, so it does not change the city's $0.</p>
+    <h3>All of "Monroe" — every government with Monroe in its name or borders</h3>
+    <p class="note">Three different governments answer to "Monroe" here, plus two
+    small cities elsewhere in Monroe County that host one store each. This is the
+    complete county picture from Treasury's published distribution lists.</p>
+    <table>
+      <tr><th>Government</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2025</th></tr>
+      <tr><td><strong>City of Monroe</strong></td><td class="num"><strong>$0</strong> (0 stores)</td><td class="num"><strong>$0</strong></td><td class="num"><strong>$0</strong></td></tr>
+      <tr><td>Monroe Charter Township</td><td class="num">$570,253.31 (11 stores)</td><td class="num">~$945,000 (16 stores)</td><td class="num">$972,307.80 (18 stores)</td></tr>
+      <tr><td>Monroe County (the county's own share)</td><td class="num">$673,935.73 (13 stores)</td><td class="num">—</td><td class="num">~$1,080,342 (20 stores)</td></tr>
+      <tr><td>Luna Pier (city, Monroe County)</td><td class="num">$51,841.21 (1 store)</td><td class="num">—</td><td class="num">$54,017.10 (1 store)</td></tr>
+      <tr><td>Petersburg (city, Monroe County)</td><td class="num">$51,841.21 (1 store)</td><td class="num">—</td><td class="num">$54,017.10 (1 store)</td></tr>
+      <tr><td>Every other city, village &amp; township in Monroe County</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+    </table>
+    <p class="note">FY2024's per-store rate (~$58,200) is published, but the
+    itemized Monroe rows were not located in this pass, so that year is left
+    blank rather than estimated. Even the addresses play tricks: Crave Cannabis
+    at 1100 S. Monroe Street carries a Monroe mailing address but sits in the
+    Township — the Treasury lists, which pay by jurisdiction and never list the
+    city, settle which government its store enriches. Find all of them on The Map.</p>
   </section>
 
   <section id="paid">
@@ -524,7 +543,11 @@ const GEO=[
  ["Port of Monroe",41.89898,-83.36305,"var(--exp)","$400,000 a year from the General Fund","2929 East Front Street. The General Fund sends the Port $400,000 a year for operations, and the city carries a $270,000 advance receivable from it. Federal port grants spent in FY2025: $597,014.","R14"],
  ["Wastewater Treatment Plant",41.90145,-83.3689,"var(--accent)","$9.48M SRF loan approved","2205 East Front Street. The State Revolving Fund loan for plant improvements, via Monroe County at 2.50% — only $683,898 drawn by June 30, 2025.","R04"],
  ["DTE Monroe Power Plant",41.8927,-83.35291,"var(--rev)","The city's largest taxpayer","3500 East Front Street. Property taxes are the city's biggest revenue ($19,570,078), and DTE's plant anchors the base. A tax appeal settlement reduced its taxable value, and DTE has announced plans to shut down part of the plant by 2028–29.","R06"],
- ["Dispensary corridor — Monroe Township",41.88309,-83.44003,"var(--exp)","$972,307.80 in FY2025 — to the Township, not the City","14733 South Telegraph Road (the first store, opened Dec 2021) and the Laplaisance corridor: some 18 licensed stores, all in Monroe Charter Township. The City of Monroe opted out in 2018 and has received $0 in marijuana tax distributions. See the Marijuana Money tab.",""]
+ ["Dispensary corridor — Monroe Township",41.88309,-83.44003,"var(--exp)","$972,307.80 in FY2025 — to the Township, not the City","14733 South Telegraph Road (the first store, opened Dec 2021) and the Laplaisance corridor: some 18 licensed stores, all in Monroe Charter Township. The City of Monroe opted out in 2018 and has received $0 in marijuana tax distributions. See the Marijuana Money tab.",""],
+ ["Monroe Charter Township Hall",41.90504,-83.43771,"var(--accent)","The 'Monroe' that gets the marijuana money","4925 East Dunbar Road. The Township hosted 11 licensed stores in FY2022 ($570,253.31), 16 in FY2023 (~$945,000), and 18 in FY2025 ($972,307.80) — the payments headlines attach to 'Monroe' without saying which one.",""],
+ ["Crave Cannabis — S. Monroe Street",41.90636,-83.40675,"var(--exp)","A Monroe address in the Township","1100 South Monroe Street has a Monroe mailing address, but the Treasury distribution lists — which pay by jurisdiction — never list the City of Monroe. This store's tax share goes to Monroe Charter Township.",""],
+ ["Luna Pier",41.80963,-83.44332,"var(--exp)","1 store — $54,017.10 in FY2025","The small Lake Erie city in Monroe County hosts one licensed store (Bowz, on Evans Drive). It received $51,841.21 in FY2022 and $54,017.10 in FY2025 — more marijuana money than the City of Monroe has ever received.",""],
+ ["Petersburg",41.90112,-83.71409,"var(--exp)","1 store — $54,017.10 in FY2025","The small city in western Monroe County hosts one licensed store: $51,841.21 in FY2022 and $54,017.10 in FY2025 from the marijuana tax distributions.",""]
 ];
 function geoShow(p){
   const q=QUESTS.find(x=>x[0]===p[6]);
@@ -538,9 +561,10 @@ document.getElementById("geoList").innerHTML=GEO.map((p,i)=>
 window.geoPick=function(i){ geoShow(GEO[i]); if(window._geoMap){window._geoMap.setView([GEO[i][1],GEO[i][2]],14);} };
 (function(){
   if(typeof L==="undefined") return;
-  const m=L.map("geoMap").setView([41.912,-83.385],13); window._geoMap=m;
+  const m=L.map("geoMap"); window._geoMap=m;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(m);
+  m.fitBounds(GEO.map(p=>[p[1],p[2]]),{padding:[18,18]});
   GEO.forEach((p,i)=>{
     const cm=L.circleMarker([p[1],p[2]],{radius:10,color:p[6]?"#b8860b":"#ffffff",
       weight:p[6]?3:2,fillColor:p[3]==="var(--rev)"?"#2e7d5b":p[3]==="var(--accent)"?"#20506e":"#b4552d",

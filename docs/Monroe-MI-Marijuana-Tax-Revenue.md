@@ -94,6 +94,29 @@ funding, not to the per-store municipal formula — it does not change
 the city's $0 under the distribution above. (Reported, not yet traced
 to a city-level record.)
 
+## All of "Monroe" — the complete county table
+
+From Treasury's published distribution lists (FY2022 list read in full for
+Monroe County; FY2025 from Treasury figures reported Mar 2026):
+
+| Government | FY2022 | FY2023 | FY2025 |
+|---|---|---|---|
+| **City of Monroe** | **$0 (0 stores)** | **$0** | **$0** |
+| Monroe Charter Township | $570,253.31 (11 stores) | ~$945,000 (16 stores) | $972,307.80 (18 stores) |
+| Monroe County (county share) | $673,935.73 (13 stores) | not itemized in checked sources | ~$1,080,342 (20 stores, computed from rate × count) |
+| Luna Pier | $51,841.21 (1 store) | — | $54,017.10 (1 store) |
+| Petersburg | $51,841.21 (1 store) | — | $54,017.10 (1 store) |
+| All other Monroe County communities | $0 | $0 | $0 |
+
+FY2022 internal check: municipal licenses 11 + 1 + 1 = 13 = the county's
+own license count exactly. FY2025: 18 + 1 + 1 = 20 = county count exactly.
+The City of Monroe appears in **none** of the lists. Even addresses
+mislead: Crave Cannabis, 1100 S. Monroe St., carries a Monroe mailing
+address but sits in the Township — the lists pay by jurisdiction and
+settle the question. FY2024's per-store rate (~$58,200) is published but
+its itemized Monroe rows were not located in this pass; the year is left
+blank rather than estimated.
+
 ## What would change the answer
 
 Only the city opting in and a licensed store opening inside city limits.
