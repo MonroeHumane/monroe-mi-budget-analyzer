@@ -61,6 +61,7 @@
     <button data-t="budget">Budget vs. Actual</button>
     <button data-t="debt">Debt &amp; Retirement</button>
     <button data-t="federal">Federal Money</button>
+    <button data-t="paid">Who Gets Paid</button>
     <button data-t="missing">What's Missing</button>
     <button data-t="sources">Sources</button>
   </nav>
@@ -89,8 +90,8 @@
     <h3>Water &amp; sewer (enterprise funds)</h3>
     <p class="note">Operating revenue $24,763,892. The largest cost line, "direct cost of
     providing service" at $11,441,503, is published with no breakdown at all. Cash paid
-    to suppliers was $8,127,434 and to employees $5,994,235 — no payee is named for any
-    of it in any public source.</p>
+    to suppliers was $8,127,434 and to employees $5,994,235 — individual payees
+    surface only scattered through council agenda payment lists, never in one place.</p>
     <div id="entBars"></div>
   </section>
 
@@ -155,6 +156,47 @@
     obligations, of which $305,689 was spent in FY2025. The ARPA figure was the
     audit's major program and matches the ACFR to the dollar.</p>
     <div id="fedTable"></div>
+  </section>
+
+  <section id="paid">
+    <h2>Who gets paid</h2>
+    <p class="note">The biggest checks the city writes go to construction firms,
+    its own employees, retirees, and bondholders. What can be named from public
+    records is named here; where the record stops at a total, it says so.</p>
+    <h3>Biggest contract recipients identified</h3>
+    <table>
+      <tr><th>Payee</th><th>What for</th><th class="num">Amount</th></tr>
+      <tr><td>George W. Auch Company</td><td>Opportunity Center &amp; Navarre Library construction (guaranteed maximum price approved by council). Spent through June 30, 2025: $2,754,541.</td><td class="num">$7,951,000</td></tr>
+      <tr><td>Salenbien Trucking &amp; Excavating, Inc.</td><td>2025 Water Main Replacement project (council award; $2,870,000 encumbered with contingency). The same firm won the $777,944 River Raisin dam removal contract in 2026.</td><td class="num">$2,494,944</td></tr>
+      <tr><td>Kohler Architecture (Monroe)</td><td>Lead designer, Opportunity Center / Navarre Library (initial agreement).</td><td class="num">$90,855</td></tr>
+    </table>
+    <p class="note">Individual vendor payments also appear scattered through
+    council agendas — each meeting approves a payment list ("allow bills and
+    draw warrants"). There is no consolidated register; see What's Missing.</p>
+    <h3>Top individual earners — calendar 2024</h3>
+    <p class="note">From the GovSalaries mirror of city payroll records (the city
+    publishes no payroll register itself, so treat this as unofficial). 316
+    employees; average $47,385; median $49,771. The mirror gives one gross
+    figure per person — the split between base pay, overtime, and allowances
+    is not published anywhere.</p>
+    <table>
+      <tr><th>Name</th><th>Role (where confirmed)</th><th class="num">2024 gross pay</th></tr>
+      <tr><td>David Robinson</td><td>City Manager</td><td class="num">$165,992</td></tr>
+      <tr><td>Chad Tolstedt</td><td>—</td><td class="num">$143,471</td></tr>
+      <tr><td>Daniel Little</td><td>—</td><td class="num">$142,790</td></tr>
+      <tr><td>Chad Hudson</td><td>—</td><td class="num">$136,399</td></tr>
+      <tr><td>Edward J. Sell Jr.</td><td>Assistant City Manager / Finance Director</td><td class="num">$133,014</td></tr>
+      <tr><td>Patrick Lewis</td><td>Director of Engineering &amp; Public Services</td><td class="num">$128,326</td></tr>
+    </table>
+    <h3>Retirees and bondholders</h3>
+    <p class="note">The pension trust paid $15,812,647 in benefits in FY2025
+    (recipients in aggregate only). Its 2023 public report itemizes the money
+    managers and their fees — investment management $374,884, consultant
+    $161,453, custody $49,737 — detail not yet published for FY2025.
+    Bondholders hold $83,331,940 of city bonds ($30,820,620 governmental,
+    $52,511,320 water/sewer); the single biggest issue is the 2016 OPEB bonds,
+    $17,125,630 still outstanding. Interest reaches holders through a paying
+    agent; individual holders are not public.</p>
   </section>
 
   <section id="missing">
@@ -242,7 +284,7 @@ const D = {
   ["C01","Interfund transfers, $2,623,867","Decomposes exactly by fund pair in ACFR Note 6, with purposes.","pub","Verified — no gap"],
   ["R01","Spending detail by account (wages, supplies, contracts)","All $37.1M is published by function only; no object level anywhere.","open","Open","General-ledger expenditure report by account code, FY2025"],
   ["R02","Payroll by employee","Positions and FTE (184.92) are published; no individual salaries from the city. An unofficial mirror lists calendar-2024 salaries.","part","Partially public","Payroll register, FY2025"],
-  ["R03","Vendor payments (check register)","No payee is named for any operating dollar. City job descriptions confirm AP reports are generated for council approval.","open","Open","AP check register / warrant list, FY2025"],
+  ["R03","Vendor payments (check register)","No consolidated register exists — but council agendas carry per-meeting payment lists ('allow bills and draw warrants') that itemize individual vendor payments, scattered across ~24 meetings a year.","part","Partially public","Consolidated AP check register / warrant list, FY2025 (or harvest the agenda payment lists)"],
   ["R04","Water & sewer cost breakdown","'Direct cost of providing service' — $11,441,503 with no components.","open","Open","Water/Wastewater expenditure detail by account code"],
   ["R05","Capital project ledger","The capital plan is adopted publicly; project-level budget vs. actual is not. One commitment is itemized in the ACFR notes.","part","Partially public","Capital project status report by project, FY2025"],
   ["R06","Taxes collected for other governments","$29,375,374 collected and distributed; recipients not itemized.","open","Open","Treasurer tax distribution reports, FY2025"],
