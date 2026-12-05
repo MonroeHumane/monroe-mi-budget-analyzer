@@ -3,7 +3,12 @@
 An independent, unofficial, plain-language view of the City of Monroe,
 Michigan's income and spending, built only from public records.
 
-**Live site:** deployed as a free Cloudflare Pages project (see below).
+**Live site:** https://monroe-mi-budget.jthkhaose.workers.dev/
+Served by a free Cloudflare Worker. (It was first deployed to Cloudflare
+Pages, but Pages' asset server returns HTTP 500 to any request whose Accept
+header contains image/webp — i.e., every real browser. Verified live
+Dec 5, 2026; the Worker serves 200 to the same request. The Pages project
+`monroe-mi-budget` also exists but the Worker URL is the canonical one.)
 
 ## What's here
 
