@@ -142,6 +142,34 @@ sits inside the City of Monroe.
 - **Feb 2025** — Township passes $1M in one year ($1,048,115.88).
 - **Jan 1, 2026** — 24% wholesale marijuana tax begins (roads); city still $0.
 
+## Discussion and reaction (found online, Dec 2026)
+
+- **City's own Facebook page, Sep 16, 2025** — a riverfront construction
+  post drew a long comment thread debating dispensary tax revenue; the
+  city's reply clarified the shops are in the township, not the city.
+- **Monroe County Reporters, Mar 8, 2026** — FY2025 figures post: 260
+  likes, 210 comments, sharply divided (distrust of government handling,
+  property-tax frustration, fairness complaints, some support for the
+  school/road shares).
+- **City Council, Jul 20, 2026 (OpenMichigan transcript)** — King of
+  Buds (township dispensary) sponsorship of city events debated: America
+  250, city market, drone show. Manager Cochran and the city attorney
+  explained CRA advertising/sponsorship rules for public events; the
+  sponsor was required to depart at one point; council members praised
+  the business as a strong city supporter.
+- **Recording Law data story, Nov 2026** — fact-checked statewide opt-out
+  analysis opening with Monroe: first to opt out (Nov 5, 2018), the
+  Bedford Township ad's unattributed "$945,000," 13abc's count of 11
+  township dispensaries (2023); statewide opt-outs shrank a net 23
+  municipalities 2021–2025 while retailer licenses nearly doubled.
+  Monroe has not reversed.
+- **Not found anywhere checked:** an opt-in ordinance, ballot measure,
+  or council vote to revisit the 2018 opt-out, through Dec 2026.
+- Caution: searches for "Monroe cannabis council" are heavily polluted
+  by Monroe, **Ohio**, whose city council actively spends ~$1.1M of its
+  own cannabis revenue — a different Monroe entirely; none of its
+  figures belong in this file.
+
 ## What would change the answer
 
 Only the city opting in and a licensed store opening inside city limits.
