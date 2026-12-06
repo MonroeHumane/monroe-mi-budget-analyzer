@@ -96,26 +96,51 @@ to a city-level record.)
 
 ## All of "Monroe" — the complete county table
 
-From Treasury's published distribution lists (FY2022 list read in full for
-Monroe County; FY2025 from Treasury figures reported Mar 2026):
+From Treasury's published distribution lists (FY2022 and FY2024 lists
+downloaded and read in full for Monroe County — copies in `work/`;
+FY2025 from Treasury figures reported Mar 2026):
 
-| Government | FY2022 | FY2023 | FY2025 |
-|---|---|---|---|
-| **City of Monroe** | **$0 (0 stores)** | **$0** | **$0** |
-| Monroe Charter Township | $570,253.31 (11 stores) | ~$945,000 (16 stores) | $972,307.80 (18 stores) |
-| Monroe County (county share) | $673,935.73 (13 stores) | not itemized in checked sources | ~$1,080,342 (20 stores, computed from rate × count) |
-| Luna Pier | $51,841.21 (1 store) | — | $54,017.10 (1 store) |
-| Petersburg | $51,841.21 (1 store) | — | $54,017.10 (1 store) |
-| All other Monroe County communities | $0 | $0 | $0 |
+| Government | FY2022 | FY2023 | FY2024 | FY2025 |
+|---|---|---|---|---|
+| **City of Monroe** | **$0 (0 stores)** | **$0** | **$0** | **$0** |
+| Monroe Charter Township | $570,253.31 (11) | ~$945,000 (16, press-reported) | $1,048,115.88 (18) | $972,307.80 (18) |
+| Monroe County (county share) | $673,935.73 (13) | not itemized in checked sources | $1,164,573.20 (20) | ~$1,080,342 (20, computed from rate × count) |
+| Luna Pier | $51,841.21 (1) | — | $58,228.66 (1) | $54,017.10 (1) |
+| Petersburg | $51,841.21 (1) | — | $58,228.66 (1) | $54,017.10 (1) |
+| All other Monroe County communities | $0 | $0 | $0 | $0 |
 
-FY2022 internal check: municipal licenses 11 + 1 + 1 = 13 = the county's
-own license count exactly. FY2025: 18 + 1 + 1 = 20 = county count exactly.
-The City of Monroe appears in **none** of the lists. Even addresses
-mislead: Crave Cannabis, 1100 S. Monroe St., carries a Monroe mailing
-address but sits in the Township — the lists pay by jurisdiction and
-settle the question. FY2024's per-store rate (~$58,200) is published but
-its itemized Monroe rows were not located in this pass; the year is left
-blank rather than estimated.
+Per-store rates: FY2022 $51,841.21; FY2023 ~$59,000 ("more than $59,000"
+per Treasury); FY2024 $58,228.66 (exact, from the list header); FY2025
+$54,017.10. Internal checks: municipal licenses sum exactly to the
+county count in FY2022 (11+1+1=13), FY2024 (18+1+1=20) and FY2025
+(18+1+1=20). Treasury's FY2024 press-release line "Monroe — $1 million"
+is the Township's $1,048,115.88. FY2023's itemized list was not pulled
+in this pass; only the Township's press-reported figure is shown.
+
+## The stores (partial roster, identified in this pass)
+
+All in Monroe Charter Township unless noted: NAR Cannabis (first store,
+opened Dec 15, 2021 as The Glass Jar), 14733 S. Telegraph Rd.; JARS
+Cannabis (AU-R-000742), 15519 S. Telegraph Rd.; URB Cannabis, 1118 S.
+Telegraph Rd.; Backpack Boyz (AU-R-001139), 14501 Laplaisance Rd.;
+DACUT (AU-R-001412), 14921 Laplaisance Rd.; Exclusive / House of Dank,
+14750 Laplaisance Rd.; Crave Cannabis (AU-R-000656), 1100 S. Monroe St.
+— a Monroe mailing address in the Township. Luna Pier: Bowz
+(AU-R-001594), 10501 Evans Dr. Also operating in the corridor but not
+address-verified here: Quality Roots, Nirvana Center, Lume, King of
+Buds. The county held 20 licenses in FY2024–25 including microbusinesses;
+the CRA license search is the complete roster. Not one identified store
+sits inside the City of Monroe.
+
+## Timeline
+
+- **Nov 5, 2018** — City Council opts out, one day before the statewide vote.
+- **Nov 6, 2018** — Proposal 1 passes; 10% excise tax, per-store host payments.
+- **Aug 2020** — Monroe Charter Township adopts its dispensary ordinance.
+- **Dec 15, 2021** — First county recreational store opens, in the Township.
+- **Feb 2023** — First big distribution: Township $570,253.31; City $0.
+- **Feb 2025** — Township passes $1M in one year ($1,048,115.88).
+- **Jan 1, 2026** — 24% wholesale marijuana tax begins (roads); city still $0.
 
 ## What would change the answer
 
