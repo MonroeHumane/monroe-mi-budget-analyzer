@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monroe, MI — City Budget Analyzer</title>
+<meta name="description" content="A plain-language look at the City of Monroe, Michigan's money — income, spending, debt, federal grants, and marijuana tax revenue — built only from public records, with the missing records listed as quests.">
+<meta property="og:title" content="Where Monroe's Money Goes">
+<meta property="og:description" content="City of Monroe, MI budget analyzer: audited FY2025 figures, who gets paid, the marijuana money that went to the Township instead, and the records still behind FOIA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monroe-mi-budget.jthkhaose.workers.dev/">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{--ink:#24313a;--muted:#5c6b76;--line:#d8dee2;--bg:#faf8f4;--card:#ffffff;
@@ -103,7 +108,8 @@
     <h2>Monroe, on the map — click a point</h2>
     <p class="note">The places where the city's money lands: buildings it is
     renovating, plants it runs, bridges it borrowed for, and the taxpayer that
-    anchors its revenue. Points with a gold ring have a quest attached on the
+    anchors its revenue — plus every identified marijuana store in the county,
+    all of them outside city limits. Points with a gold ring have a quest attached on the
     Close the Gap board. Map data © OpenStreetMap contributors.</p>
     <div id="geoMap"></div>
     <div class="ptlist" id="geoList"></div>
@@ -237,7 +243,7 @@
       <tr><th>State fiscal year</th><th class="num">Per licensed store</th><th>Paid</th></tr>
       <tr><td>2022</td><td class="num">$51,841.21</td><td>Feb 2023</td></tr>
       <tr><td>2023</td><td class="num">$59,289.44</td><td>Feb 2024</td></tr>
-      <tr><td>2024</td><td class="num">~$58,200</td><td>Feb 2025</td></tr>
+      <tr><td>2024</td><td class="num">$58,228.66</td><td>Feb 2025</td></tr>
       <tr><td>2025</td><td class="num">$54,017.10</td><td>Mar 2026</td></tr>
     </table>
     <h3>Where the money around Monroe went</h3>
@@ -368,6 +374,7 @@
       <span>Levels: Reader (explore the map)</span><span>Researcher (1 quest closed)</span>
       <span>Register Keeper (5 quests)</span><span>Verified wins only — no points for estimates</span>
     </div>
+    <p class="note" id="questSummary"></p>
     <div class="qgrid" id="questGrid"></div>
     <p class="note">FOIA requests go to the FOIA Coordinator: Michelle LaVoy,
     Clerk-Treasurer, (734) 384-9140, michelle.lavoy@monroemi.gov. Michigan FOIA
@@ -413,7 +420,8 @@
   <footer>
     An independent, unofficial project built from public records. Not affiliated with
     the City of Monroe. City of Monroe, Michigan — EIN 38-6004638, UEI EL5NR7P8CZ33,
-    fiscal year July 1–June 30. Data snapshot: December 5, 2026.
+    fiscal year July 1–June 30. Data snapshot: December 6, 2026. Source data, research notes
+    and this site's code: <a href="https://github.com/MonroeHumane/monroe-mi-budget-analyzer">github.com/MonroeHumane/monroe-mi-budget-analyzer</a>.
   </footer>
 </div>
 
@@ -521,6 +529,7 @@ ${q[6]}
 Electronic copies are preferred. Please let me know if the search, examination, and copying fees will exceed $20 before proceeding.
 
 Thank you.`;
+document.getElementById("questSummary").textContent=(()=>{const c=QUESTS.filter(q=>q[3]==="pub").length;const pts=QUESTS.filter(q=>q[3]!=="pub").reduce((a,q)=>a+q[2],0);return QUESTS.length+" quests on the board · "+c+" closed · "+pts.toLocaleString()+" points still on the table.";})();
 document.getElementById("questGrid").innerHTML=QUESTS.map((q,i)=>{
  const done=q[3]==="pub";
  return `<div class="quest${done?" done":""}">
@@ -579,10 +588,17 @@ const GEO=[
  ["Wastewater Treatment Plant",41.90145,-83.3689,"var(--accent)","$9.48M SRF loan approved","2205 East Front Street. The State Revolving Fund loan for plant improvements, via Monroe County at 2.50% — only $683,898 drawn by June 30, 2025.","R04"],
  ["DTE Monroe Power Plant",41.8927,-83.35291,"var(--rev)","The city's largest taxpayer","3500 East Front Street. Property taxes are the city's biggest revenue ($19,570,078), and DTE's plant anchors the base. A tax appeal settlement reduced its taxable value, and DTE has announced plans to shut down part of the plant by 2028–29.","R06"],
  ["Dispensary corridor — Monroe Township",41.88309,-83.44003,"var(--exp)","$972,307.80 in FY2025 — to the Township, not the City","14733 South Telegraph Road (the first store, opened Dec 2021) and the Laplaisance corridor: some 18 licensed stores, all in Monroe Charter Township. The City of Monroe opted out in 2018 and has received $0 in marijuana tax distributions. See the Marijuana Money tab.",""],
- ["Monroe Charter Township Hall",41.90504,-83.43771,"var(--accent)","The 'Monroe' that gets the marijuana money","4925 East Dunbar Road. The Township hosted 11 licensed stores in FY2022 ($570,253.31), 16 in FY2023 (~$945,000), and 18 in FY2025 ($972,307.80) — the payments headlines attach to 'Monroe' without saying which one.",""],
+ ["Monroe Charter Township Hall",41.90504,-83.43771,"var(--accent)","The 'Monroe' that gets the marijuana money","4925 East Dunbar Road. The Township hosted 11 licensed stores in FY2022 ($570,253.31), 16 in FY2023 (~$945,000), 18 in FY2024 ($1,048,115.88), and 18 in FY2025 ($972,307.80) — the payments headlines attach to 'Monroe' without saying which one.",""],
  ["Crave Cannabis — S. Monroe Street",41.90636,-83.40675,"var(--exp)","A Monroe address in the Township","1100 South Monroe Street has a Monroe mailing address, but the Treasury distribution lists — which pay by jurisdiction — never list the City of Monroe. This store's tax share goes to Monroe Charter Township.",""],
  ["Luna Pier",41.80963,-83.44332,"var(--exp)","1 store — $54,017.10 in FY2025","The small Lake Erie city in Monroe County hosts one licensed store (Bowz, on Evans Drive). It received $51,841.21 in FY2022 and $54,017.10 in FY2025 — more marijuana money than the City of Monroe has ever received.",""],
- ["Petersburg",41.90112,-83.71409,"var(--exp)","1 store — $54,017.10 in FY2025","The small city in western Monroe County hosts one licensed store: $51,841.21 in FY2022 and $54,017.10 in FY2025 from the marijuana tax distributions.",""]
+ ["Petersburg",41.90112,-83.71409,"var(--exp)","1 store — $54,017.10 in FY2025","The small city in western Monroe County hosts one licensed store: $51,841.21 in FY2022 and $54,017.10 in FY2025 from the marijuana tax distributions.",""],
+ ["NAR Cannabis — dispensary",41.88309,-83.44003,"var(--exp)","One store ≈ $54,017.10 a year to the Township","14733 South Telegraph Road. The county's first recreational store, opened December 15, 2021 as The Glass Jar. Its per-store tax share goes to Monroe Charter Township.",""],
+ ["JARS Cannabis — dispensary",41.90287,-83.42733,"var(--exp)","One store ≈ $54,017.10 a year to the Township","15519 South Telegraph Road (license AU-R-000742). Monroe Charter Township collects the share.",""],
+ ["URB Cannabis — dispensary",41.91179,-83.42194,"var(--exp)","One store ≈ $54,017.10 a year to the Township","1118 South Telegraph Road, at the city's edge — but the Treasury lists pay the Township, never the City.",""],
+ ["Backpack Boyz — dispensary",41.88177,-83.3952,"var(--exp)","One store ≈ $54,017.10 a year to the Township","14501 Laplaisance Road (license AU-R-001139). Monroe Charter Township collects the share.",""],
+ ["DACUT — dispensary",41.88752,-83.39594,"var(--exp)","One store ≈ $54,017.10 a year to the Township","14921 Laplaisance Road (license AU-R-001412). Monroe Charter Township collects the share.",""],
+ ["Exclusive / House of Dank — dispensary",41.88506,-83.39233,"var(--exp)","One store ≈ $54,017.10 a year to the Township","14750 Laplaisance Road. Monroe Charter Township collects the share.",""],
+ ["Bowz — dispensary, Luna Pier",41.80803,-83.44612,"var(--exp)","One store ≈ $54,017.10 a year to Luna Pier","10501 Evans Drive (license AU-R-001594) — Luna Pier's single licensed store, and the reason the small city out-earns the City of Monroe on marijuana money.",""]
 ];
 function geoShow(p){
   const q=QUESTS.find(x=>x[0]===p[6]);
